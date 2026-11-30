@@ -12,7 +12,11 @@
 // Anchor (drand quicknet, quoted before the first write):
 //   chain 52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971
 //   round 34417863
-//   randomness 9249227facbdf57cf81c40be73b4e7f77b8998e5ee204fa53327de2bb57fddbd4d2473e0621c650eb5d43df8aac7dcaa
+//   signature 9249227facbdf57cf81c40be73b4e7f77b8998e5ee204fa53327de2bb57fddbd4d2473e0621c650eb5d43df8aac7dcaa
+//   randomness 05896b6d7a607d1c7276775f4a41183ee39ed8b52eb707aaff30ed34339bcc4e
+//   (note: the original commit labelled the signature value as
+//   "randomness"; corrected here — both values verified live against
+//   api.drand.sh for round 34417863)
 //   quoted 2026-11-30T16:42:13Z (23:42:13 WIB)
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
@@ -23,10 +27,9 @@ const ENTRY =
 // characters, not only whitespace. Assert all of that BEFORE writing,
 // so a bad line fails loudly here instead of scoring 0.
 function assertValidEntry(line: string): void {
-  if ([...line].length < 1 || [...line].length > 280) {
-    throw new Error(
-      `entry must be 1-280 characters, got ${[...line].length}`,
-    );
+  const len = [...line].length;
+  if (len < 1 || len > 280) {
+    throw new Error(`entry must be 1-280 characters, got ${len}`);
   }
   if (line.includes("\n") || line.includes("\r")) {
     throw new Error("entry must be a single line");
